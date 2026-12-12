@@ -730,6 +730,15 @@
     cvBtns.forEach((btn) => {
       btn.setAttribute("href", cvUrl);
     });
+    const cvOpenLinks = document.querySelectorAll("[data-cv-open-link]");
+    cvOpenLinks.forEach((link) => {
+      link.setAttribute("href", cvUrl);
+    });
+    const cvViewerFrame = document.getElementById("cvViewerFrame");
+    if (cvViewerFrame && cvViewerFrame.getAttribute("src")) {
+      cvViewerFrame.setAttribute("src", cvUrl);
+      cvViewerFrame.dataset.loadedSrc = cvUrl;
+    }
   }
 
   // ============================================================

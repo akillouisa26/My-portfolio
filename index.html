@@ -87,16 +87,16 @@
             </p>
             <div class="buttons">
                 <a href="#projects" class="btn">View Projects</a>
-                <a href="resume.pdf" download class="btn cv-btn" data-cv-btn>
-                    Download CV
-                    <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14"
+                <button type="button" class="btn cv-btn" command="show-modal" commandfor="cvModal" data-cv-view-btn>
+                    View CV
+                    <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15"
                          viewBox="0 0 24 24" fill="none" stroke="currentColor"
-                         stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-                        <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
-                        <polyline points="7 10 12 15 17 10"/>
-                        <line x1="12" y1="15" x2="12" y2="3"/>
+                         stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"
+                         aria-hidden="true">
+                        <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/>
+                        <circle cx="12" cy="12" r="3"/>
                     </svg>
-                </a>
+                </button>
                 <a href="#about" class="btn-outline">About Me</a>
                 <a href="https://github.com/akillouisa26" target="_blank" class="social-btn" title="GitHub">
             <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24"
@@ -178,16 +178,16 @@
                                     </li>
                                 </ul>
 
-                                <a href="resume.pdf" download class="btn cv-btn" data-cv-btn>
-                                    Download CV
-                                    <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14"
+                                <button type="button" class="btn cv-btn" command="show-modal" commandfor="cvModal" data-cv-view-btn>
+                                    View CV
+                                    <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15"
                                          viewBox="0 0 24 24" fill="none" stroke="currentColor"
-                                         stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-                                        <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
-                                        <polyline points="7 10 12 15 17 10"/>
-                                        <line x1="12" y1="15" x2="12" y2="3"/>
+                                         stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"
+                                         aria-hidden="true">
+                                        <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/>
+                                        <circle cx="12" cy="12" r="3"/>
                                     </svg>
-                                </a>
+                                </button>
                             </div>
                         </div>
 
@@ -787,6 +787,35 @@ An admin panel is included to manage inventory, update stock, track orders, and 
   </div>
 </div>
 
+<!-- CV Viewer Modal -->
+<dialog class="cv-modal" id="cvModal" closedby="any" aria-labelledby="cvModalTitle">
+  <div class="cv-modal-inner">
+    <div class="cv-modal-header">
+      <h1 class="cv-modal-title" id="cvModalTitle">Curriculum Vitae</h1>
+      <button type="button" class="cv-modal-close" commandfor="cvModal" command="close" aria-label="Close CV preview" autofocus>✕</button>
+    </div>
+    <div class="cv-modal-body">
+      <iframe class="cv-modal-frame" id="cvViewerFrame" title="Curriculum Vitae PDF preview"></iframe>
+    </div>
+    <div class="cv-modal-footer">
+      <a href="resume.pdf" target="_blank" rel="noopener noreferrer" class="cv-modal-open-link" data-cv-open-link>
+        Open in New Tab
+      </a>
+      <a href="resume.pdf" download class="btn cv-btn cv-modal-download-btn" data-cv-btn>
+        Download CV
+        <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14"
+             viewBox="0 0 24 24" fill="none" stroke="currentColor"
+             stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"
+             aria-hidden="true">
+          <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+          <polyline points="7 10 12 15 17 10"/>
+          <line x1="12" y1="15" x2="12" y2="3"/>
+        </svg>
+      </a>
+    </div>
+  </div>
+</dialog>
+
 <!-- ===== CONTACT SECTION ===== -->
 <section class="contact" id="contact">
   <div class="container">
@@ -987,6 +1016,11 @@ An admin panel is included to manage inventory, update stock, track orders, and 
 <script src="about.js"></script>
 <script src="section.js"></script>
 <script src="admin.js"></script>
+<script type="module">
+  if (!('commandForElement' in HTMLButtonElement.prototype)) {
+    import('https://esm.run/invokers-polyfill');
+  }
+</script>
 
 </body>
 </html>

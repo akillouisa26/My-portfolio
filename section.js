@@ -313,6 +313,52 @@
 
 
   /* ================================================
+     CV VIEWER MODAL
+  ================================================= */
+
+  const cvModal = document.getElementById('cvModal');
+  const cvViewerFrame = document.getElementById('cvViewerFrame');
+
+  function syncCvViewerSrc() {
+    if (!cvViewerFrame) return;
+    const downloadLink = cvModal ? cvModal.querySelector('[data-cv-btn]') : null;
+    const cvUrl = (downloadLink && downloadLink.getAttribute('href')) || 'resume.pdf';
+    if (cvViewerFrame.dataset.loadedSrc !== cvUrl) {
+      cvViewerFrame.setAttribute('src', cvUrl);
+      cvViewerFrame.dataset.loadedSrc = cvUrl;
+    }
+  }
+
+  if (cvModal) {
+    document.querySelectorAll('[data-cv-view-btn]').forEach(function (btn) {
+      btn.addEventListener('click', syncCvViewerSrc);
+    });
+
+    cvModal.addEventListener('command', function (e) {
+      if (e.command === 'show-modal') {
+        syncCvViewerSrc();
+      }
+    });
+
+    if (!('closedBy' in HTMLDialogElement.prototype)) {
+      const isOutsideDialog = function (e, dialog) {
+        const r = dialog.getBoundingClientRect();
+        return e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom;
+      };
+      let pressedOutside = false;
+      cvModal.addEventListener('pointerdown', function (e) {
+        pressedOutside = isOutsideDialog(e, cvModal);
+      });
+      cvModal.addEventListener('pointerup', function (e) {
+        if (pressedOutside && isOutsideDialog(e, cvModal)) {
+          cvModal.close();
+        }
+      });
+    }
+  }
+
+
+  /* ================================================
      VISITOR BADGE
   ================================================= */
 

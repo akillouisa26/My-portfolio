@@ -398,6 +398,196 @@ section .container {
   letter-spacing: 0.06em; text-transform: uppercase;
 }
 
+/* ===== CV BUTTON & VIEWER MODAL ===== */
+.cv-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+}
+
+.cv-btn:hover,
+.cv-btn:focus-visible {
+  color: #fff;
+}
+
+.cv-btn:focus-visible,
+.cv-modal-close:focus-visible,
+.cv-modal-open-link:focus-visible {
+  outline: 3px solid #3b2a22;
+  outline-offset: 3px;
+}
+
+dialog.cv-modal {
+  margin: auto;
+  padding: 0;
+  border: none;
+  background: transparent;
+  width: min(92vw, 900px);
+  height: min(88vh, 820px);
+  max-width: none;
+  max-height: none;
+  overflow: visible;
+  opacity: 0;
+  transition-property: opacity, transform, display, overlay;
+  transition-duration: 0.28s;
+  transition-timing-function: ease-out;
+  transition-behavior: allow-discrete;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  dialog.cv-modal {
+    transform: scale(0.94);
+  }
+}
+
+dialog.cv-modal:modal {
+  overscroll-behavior: contain;
+}
+
+dialog.cv-modal[open] {
+  display: flex;
+  opacity: 1;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  dialog.cv-modal[open] {
+    transform: scale(1);
+  }
+}
+
+@starting-style {
+  dialog.cv-modal[open] {
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  @starting-style {
+    dialog.cv-modal[open] {
+      transform: scale(0.94);
+    }
+  }
+}
+
+dialog.cv-modal::backdrop {
+  background-color: rgba(40, 25, 15, 0);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  overflow: hidden;
+  overscroll-behavior: contain;
+  transition-property: background-color, display, overlay;
+  transition-duration: 0.28s;
+  transition-timing-function: ease-out;
+  transition-behavior: allow-discrete;
+}
+
+dialog.cv-modal[open]::backdrop {
+  background-color: rgba(40, 25, 15, 0.72);
+}
+
+@starting-style {
+  dialog.cv-modal[open]::backdrop {
+    background-color: rgba(40, 25, 15, 0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  dialog.cv-modal,
+  dialog.cv-modal::backdrop {
+    transition-duration: 0.1s;
+  }
+}
+
+.cv-modal-inner {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  background: rgba(251, 247, 240, 0.97);
+  border: 1px solid rgba(139, 94, 60, 0.25);
+  border-radius: 24px;
+  overflow: hidden;
+  box-shadow:
+    0 30px 80px rgba(0, 0, 0, 0.35),
+    0 2px 0 rgba(255, 255, 255, 0.9) inset;
+}
+
+.cv-modal-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 16px 22px;
+  border-bottom: 1px solid rgba(139, 94, 60, 0.15);
+  background: rgba(255, 255, 255, 0.55);
+}
+
+.cv-modal-title {
+  margin: 0;
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: #3b2a22;
+}
+
+.cv-modal-close {
+  min-width: 34px;
+  min-height: 34px;
+  border-radius: 50%;
+  background: #8b5e3c;
+  color: #fff;
+  border: 2px solid #fff;
+  font-size: 0.85rem;
+  font-weight: 700;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 4px 12px rgba(139, 94, 60, 0.25);
+  transition: background 0.2s, transform 0.2s;
+}
+
+.cv-modal-close:hover {
+  background: #6d4c41;
+  transform: scale(1.08);
+}
+
+.cv-modal-body {
+  flex: 1;
+  min-height: 0;
+  background: #efe8dd;
+}
+
+.cv-modal-frame {
+  width: 100%;
+  height: 100%;
+  border: none;
+  display: block;
+}
+
+.cv-modal-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  padding: 14px 22px;
+  border-top: 1px solid rgba(139, 94, 60, 0.15);
+  background: rgba(255, 255, 255, 0.55);
+}
+
+.cv-modal-open-link {
+  color: #8b5e3c;
+  font-size: 0.86rem;
+  font-weight: 600;
+  text-decoration: none;
+  padding: 6px 4px;
+}
+
+.cv-modal-open-link:hover {
+  color: #5c3d2a;
+  text-decoration: underline;
+}
+
 /* ===== CONTACT ===== */
 .contact-info-card { padding: 28px 20px; }
 
